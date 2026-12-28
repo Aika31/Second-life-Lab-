@@ -52,9 +52,53 @@ function go(view){document.querySelectorAll(".view").forEach(v=>v.classList.togg
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 document.getElementById("missionGrid").addEventListener("click",e=>{const b=e.target.closest("[data-mission]");if(!b)return;const id=b.dataset.mission;if(state.completed.includes(id))return;state.completed.push(id);addPoints(missions.find(m=>m.id===id).points,"Mission complete!");renderAll()});
-document.getElementById("profileButton").addEventListener("click",()=>{document.getElementById("usernameInput").value=state.name;document.getElementById("avatarSelect").value=state.avatar;document.getElementById("profileDrawer").hidden=false});
-document.getElementById("drawerClose").addEventListener("click",()=>document.getElementById("profileDrawer").hidden=true);
-document.getElementById("saveProfile").addEventListener("click",()=>{const n=document.getElementById("usernameInput").value.trim();if(!n){toast("Choose a display name first.");return}state.name=n.slice(0,20);state.avatar=document.getElementById("avatarSelect").value;saveState();document.getElementById("profileDrawer").hidden=true;toast("Profile updated! 🌟")});
+const profileDrawer = document.getElementById("profileDrawer");
+
+document.getElementById("profileButton").addEventListener("click", () => {
+
+  document.getElementById("usernameInput").value = state.name;
+
+  document.getElementById("avatarSelect").value = state.avatar;
+
+  profileDrawer.hidden = false;
+
+  profileDrawer.style.display = "grid";
+
+});
+
+document.getElementById("drawerClose").addEventListener("click", () => {
+
+  profileDrawer.hidden = true;
+
+  profileDrawer.style.display = "none";
+
+});
+
+document.getElementById("saveProfile").addEventListener("click", () => {
+
+  const n = document.getElementById("usernameInput").value.trim();
+
+  if (!n) {
+
+    toast("Choose a display name first.");
+
+    return;
+
+  }
+
+  state.name = n.slice(0, 20);
+
+  state.avatar = document.getElementById("avatarSelect").value;
+
+  saveState();
+
+  profileDrawer.hidden = true;
+
+  profileDrawer.style.display = "none";
+
+  toast("Profile updated! 🌟");
+
+});
 document.getElementById("resetButton").addEventListener("click",()=>{if(confirm("Reset this browser's Second Life Lab demo progress?")){state={...seed};saveState();toast("Demo reset. Fresh start! 🌱")}});
 document.getElementById("modalClose").addEventListener("click",closeModal);document.getElementById("modalOkay").addEventListener("click",closeModal);document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")closeModal()});
 document.getElementById("ideaForm").addEventListener("submit",e=>{e.preventDefault();const title=document.getElementById("ideaTitle").value.trim(),material=document.getElementById("ideaMaterial").value,desc=document.getElementById("ideaDesc").value.trim();if(!title||!material||!desc)return;state.ideas.push({title,material,desc,likes:0});e.target.reset();addPoints(50,"Innovation submitted!");renderAll()});
