@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f8ee">
+  <title>Second Life Lab — Make Every Choice Count</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Second Life Lab home">
+        <span class="brand-mark">🌱</span>
+        <span><strong>second life lab</strong><small>MAKE EVERY CHOICE COUNT</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="points-pill">✨ <b id="headerPoints">0</b> points</span>
+        <button class="avatar-button" id="profileButton" aria-label="Open profile">👤</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="nav-label">YOUR SPACE</div>
+        <button class="nav-item active" data-view="home">🏠 <span>Home</span></button>
+        <button class="nav-item" data-view="missions">🎯 <span>Missions</span><i class="nav-dot"></i></button>
+        <button class="nav-item" data-view="arcade">🎮 <span>Eco Arcade</span></button>
+        <button class="nav-item" data-view="buddy">🤖 <span>EcoBuddy</span></button>
+        <button class="nav-item" data-view="studio">💡 <span>Innovation Studio</span></button>
+        <div class="nav-label space-top">COMMUNITY</div>
+        <button class="nav-item" data-view="leaderboard">🏆 <span>Leaderboard</span></button>
+        <button class="nav-item" data-view="community">🌍 <span>Community Wall</span></button>
+        <button class="nav-item" data-view="lab">🧪 <span>Experiment Lab</span></button>
+        <button class="nav-item" data-view="passport">🛂 <span>Eco Passport</span></button>
+        <div class="sidebar-bottom">
+          <div class="mini-tip">💚 <b>Small actions.</b><br>Big second chances.</div>
+          <button class="text-button" id="resetButton">↻ Reset demo data</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="demo-banner">🧪 <b>Prototype mode:</b> your profile and progress save on this device. Shared accounts and a live global leaderboard need a connected backend.</div>
+
+        <section class="view active" id="view-home">
+          <div class="hero">
+            <div>
+              <span class="eyebrow">YOUR PLANET-FRIENDLY HQ</span>
+              <h1 id="welcomeTitle">A fresh start,<br><em>a greener impact.</em></h1>
+              <p id="welcomeSub">Every mission is a chance to make something better.</p>
+              <button class="primary-button" data-go="missions">Explore today's missions <span>→</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true"><span class="sun">☀️</span><span class="planet">🌍</span><span class="sprout">🌿</span><span class="sparkle s1">✦</span><span class="sparkle s2">✧</span></div>
+          </div>
+
+          <div class="section-heading"><div><span class="eyebrow">YOUR PROGRESS</span><h2>Look at you go! ✨</h2></div><span class="level-chip" id="levelChip">🌱 Seedling · Level 1</span></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon">⭐</span><span class="stat-label">TOTAL POINTS</span><strong id="homePoints">0</strong><small>Every action adds up</small></article>
+            <article class="stat-card"><span class="stat-icon">🎯</span><span class="stat-label">MISSIONS DONE</span><strong id="homeMissions">0</strong><small>Keep your momentum</small></article>
+            <article class="stat-card"><span class="stat-icon">🏅</span><span class="stat-label">BADGES EARNED</span><strong id="homeBadges">0</strong><small>Little wins, big pride</small></article>
+            <article class="stat-card"><span class="stat-icon">💡</span><span class="stat-label">IDEAS SHARED</span><strong id="homeIdeas">0</strong><small>Innovation starts here</small></article>
+          </div>
+
+          <div class="home-columns">
+            <article class="panel next-mission">
+              <div class="panel-top"><div><span class="eyebrow">UP NEXT</span><h3>Today's eco mission</h3></div><span class="pill orange">+20 points</span></div>
+              <div class="mission-feature"><span class="big-emoji">🔎</span><div><b>Become a Waste Detective</b><p>Find three everyday items that could be reused, repaired or recycled.</p><button class="inline-link" data-go="missions">See mission →</button></div></div>
+            </article>
+            <article class="panel buddy-teaser">
+              <span class="eyebrow">YOUR CREATIVE SIDEKICK</span><h3>Need an idea?</h3><p>Ask EcoBuddy to turn an everyday material into a new possibility.</p><button class="secondary-button" data-go="buddy">Chat with EcoBuddy 🤖</button>
+            </article>
+          </div>
+          <div class="section-heading compact"><div><span class="eyebrow">COMMUNITY MILESTONE</span><h2>One planet, one team 🌍</h2></div></div>
+          <article class="panel goal-panel"><div class="goal-copy"><b>Community goal: 1,000 eco actions</b><p>Every completed demo mission moves the shared sample goal forward.</p></div><div class="goal-progress"><div class="progress-track"><span id="goalBar"></span></div><small id="goalText">0 / 1,000 actions</small></div></article>
+        </section>
+
+        <section class="view" id="view-missions">
+          <div class="page-heading"><span class="eyebrow">DO GOOD. GET GLOWING.</span><h1>Daily missions 🎯</h1><p>Small, practical actions that add up. Complete each mission once in this demo.</p></div>
+          <div class="mission-grid" id="missionGrid"></div>
+        </section>
+
+        <section class="view" id="view-arcade">
+          <div class="page-heading"><span class="eyebrow">PLAY YOUR WAY TO PLANET-WISE</span><h1>Eco Arcade 🎮</h1><p>Quick games, useful knowledge and points for your eco-brain.</p></div>
+          <div class="game-tabs"><button class="game-tab active" data-game="sort">♻️ Sort It!</button><button class="game-tab" data-game="quiz">⚡ Eco Quiz Rush</button><button class="game-tab" data-game="match">🧩 Material Match</button></div>
+          <div class="panel game-panel" id="gameArea"></div>
+        </section>
+
+        <section class="view" id="view-buddy">
+          <div class="page-heading"><span class="eyebrow">YOUR FRIENDLY IDEA GENERATOR</span><h1>Meet EcoBuddy 🤖</h1><p>Ask about reuse, waste reduction, school projects or your next big idea.</p></div>
+          <div class="chat-layout panel">
+            <div class="chat-header"><div class="bot-avatar">🌿</div><div><b>EcoBuddy</b><small><span class="online-dot"></span> Ready to brainstorm</small></div><span class="bot-tag">ECO SIDEKICK</span></div>
+            <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble bot">Hey, eco explorer! 🌱 I'm EcoBuddy. Tell me what material or sustainability problem you're curious about, and we'll brainstorm something useful.</div></div>
+            <div class="suggestion-row"><button class="suggestion" data-prompt="What can I make from a cardboard box?">📦 Cardboard ideas</button><button class="suggestion" data-prompt="How can my class reduce waste?">🏫 School ideas</button><button class="suggestion" data-prompt="Give me a quick eco challenge">🎯 Surprise challenge</button></div>
+            <form id="chatForm" class="chat-input-row"><label class="sr-only" for="chatInput">Message EcoBuddy</label><input id="chatInput" maxlength="300" placeholder="Ask EcoBuddy anything..." autocomplete="off"><button class="primary-button" type="submit">Send ↗</button></form>
+            <p class="fine-print">EcoBuddy is a built-in rule-based prototype, not a live AI service. Check local recycling guidance before disposing of materials.</p>
+          </div>
+        </section>
+
+        <section class="view" id="view-studio">
+          <div class="page-heading"><span class="eyebrow">THINK IT. MAKE IT. SHARE IT.</span><h1>Innovation Studio 💡</h1><p>Turn a discarded material into an idea worth sharing.</p></div>
+          <div class="studio-layout">
+            <form class="panel idea-form" id="ideaForm"><span class="eyebrow">YOUR NEXT INVENTION</span><h3>Pitch an eco idea</h3><label for="ideaTitle">Project name</label><input id="ideaTitle" required maxlength="55" placeholder="e.g. Desk organiser from cartons"><label for="ideaMaterial">Main material</label><select id="ideaMaterial" required><option value="">Choose a material</option><option>Cardboard</option><option>Plastic bottle</option><option>Fabric / old clothes</option><option>Paper</option><option>Glass jar</option><option>Food scraps</option><option>Other / mixed</option></select><label for="ideaDesc">What will you create, and how does it help?</label><textarea id="ideaDesc" required maxlength="500" rows="4" placeholder="Describe your idea in a few sentences..."></textarea><button class="primary-button" type="submit">Submit idea · +50 points ✨</button><small class="fine-print">Points are awarded once per submitted idea in this local demo. Keep projects safe and ask an adult before using tools.</small></form>
+            <div><div class="studio-callout">🌟 <b>Big ideas begin with what we already have.</b><p>Explore the community gallery and get inspired by practical, low-waste creativity.</p></div><div class="idea-list" id="ideaList"></div></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-leaderboard">
+          <div class="page-heading"><span class="eyebrow">FRIENDLY COMPETITION</span><h1>Green League 🏆</h1><p>Celebrate progress, not perfection. This preview includes sample players and your local profile.</p></div>
+          <div class="panel leaderboard-panel"><div class="league-banner"><div><span class="eyebrow">THIS SEASON</span><h2>Grow together 🌿</h2><p>Earn points through missions, games and original ideas.</p></div><div class="league-trophy">🏆</div></div><div class="leaderboard-list" id="leaderboardList"></div><p class="fine-print">Sample leaderboard entries are illustrative. A shared live leaderboard will require a backend connection.</p></div>
+        </section>
+
+        <section class="view" id="view-community">
+          <div class="page-heading"><span class="eyebrow">GOOD IDEAS TRAVEL</span><h1>Community Wall 🌍</h1><p>Share a small win, a useful tip or an idea that might inspire someone.</p></div>
+          <form class="panel post-form" id="postForm"><label for="postText">What's one planet-friendly thing on your mind?</label><div class="post-compose"><textarea id="postText" maxlength="240" rows="2" required placeholder="Share a tip, thought or small win..."></textarea><button class="primary-button" type="submit">Post ↗</button></div></form>
+          <div class="community-feed" id="communityFeed"></div>
+        </section>
+
+        <section class="view" id="view-lab">
+          <div class="page-heading"><span class="eyebrow">TEST A WHAT-IF</span><h1>Experiment Lab 🧪</h1><p>Explore a simple school waste-reduction scenario. Adjust the choices and see an estimate.</p></div>
+          <div class="panel experiment-panel"><div class="experiment-intro"><span class="big-emoji">🏫</span><div><h3>A lower-waste school week</h3><p>Try changing how many students use reusable bottles and lunch containers.</p></div></div><div class="slider-group"><label for="studentsRange">Students taking part <b id="studentsValue">100</b></label><input type="range" id="studentsRange" min="10" max="500" value="100" step="10"></div><div class="slider-group"><label for="daysRange">School days <b id="daysValue">5</b></label><input type="range" id="daysRange" min="1" max="5" value="5"></div><div class="slider-group"><label for="itemsRange">Single-use items avoided per student each day <b id="itemsValue">1</b></label><input type="range" id="itemsRange" min="1" max="3" value="1"></div><div class="impact-result"><span>ESTIMATED ITEMS AVOIDED</span><strong id="impactTotal">500</strong><small>Illustrative estimate: students × days × items. Actual impact depends on participation and what is replaced.</small></div><button class="secondary-button" id="saveExperiment">Save this experiment · +10 points</button></div>
+        </section>
+
+        <section class="view" id="view-passport">
+          <div class="page-heading"><span class="eyebrow">YOUR PLANET-POSITIVE MILESTONES</span><h1>Eco Passport 🛂</h1><p>Collect stamps as you explore different ways to make a difference.</p></div>
+          <div class="passport-grid" id="passportGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-icon" id="modalIcon">🏅</div><span class="eyebrow">NEW ACHIEVEMENT</span><h2 id="modalTitle">Badge unlocked!</h2><p id="modalText"></p><div class="modal-reward" id="modalReward">+20 points</div><button class="primary-button" id="modalOkay">Amazing! ✨</button></div></div>
+
+  <div class="profile-drawer" id="profileDrawer" hidden><div class="drawer-card"><button class="modal-close" id="drawerClose" aria-label="Close">×</button><span class="eyebrow">YOUR ECO IDENTITY</span><h2>Make it yours 👤</h2><label for="usernameInput">Display name</label><input id="usernameInput" maxlength="20" placeholder="Choose a username"><label for="avatarSelect">Choose an avatar</label><select id="avatarSelect"><option>🌱</option><option>🦊</option><option>🐢</option><option>🐝</option><option>🦋</option><option>🐼</option><option>🌻</option><option>🐬</option></select><button class="primary-button full" id="saveProfile">Save profile</button><p class="fine-print">This prototype stores your display name and progress only in this browser. Do not enter private information.</p></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
